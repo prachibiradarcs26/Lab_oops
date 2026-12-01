@@ -1,0 +1,69 @@
+class Book {
+    int bookId;
+    String title;
+    String author;
+    double price;
+    static int totalBooks = 0; 
+
+
+    Book(int bookId, String title, String author, double price) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
+        this.price = price;
+        totalBooks++;
+    }
+
+  
+    void display() {
+        System.out.println("ID: " + bookId + ", Title: " + title + ", Author: " + author + ", Price: " + price);
+    }
+
+
+    void search(int id) {
+        if (this.bookId == id) {
+            System.out.println("Book Found by ID:");
+            display();
+        }
+    }
+    void search(String searchTitle) {
+        if (this.title.equalsIgnoreCase(searchTitle)) {
+            System.out.println("Book Found by Title:");
+            display();
+        }
+    }
+
+
+    Book costlier(Book b) {
+        if (this.price > b.price) {
+            return this;
+        } else {
+            return b;
+        }
+    }
+}
+
+public class BookDemo {
+    public static void main(String[] args) {
+  
+        Book b1 = new Book(101, "Java", "Herbert", 500);
+        Book b2 = new Book(102, "Python", "Guido", 750);
+        Book b3 = new Book(103, "C++", "Bjarne", 600);
+
+       
+        System.out.println("--- Book Details ---");
+        b1.display();
+        b2.display();
+        b3.display();
+
+        System.out.println("\nTotal Books Created: " + Book.totalBooks);
+
+      
+        System.out.println("\n--- Search Operations ---");
+        b1.search(101);
+        b2.search("Python");
+        System.out.println("\n--- Costlier Book (b1 vs b2) ---");
+        Book costly = b1.costlier(b2);
+        costly.display();
+    }
+}
