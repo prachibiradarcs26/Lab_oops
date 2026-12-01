@@ -1,0 +1,48 @@
+class BusReservation {
+    private int seatNumber = 1;
+    private boolean isBooked = false;
+
+    
+    public void bookSeatUnsafe(String customer) {
+        if (!isBooked) {
+            try { Thread.sleep(100); } catch (InterruptedException e) {} 
+            isBooked = true;
+            System.out.println(customer + " successfully booked Seat #" + seatNumber);
+        } else {
+            System.out.println(customer + " failed: Seat #" + seatNumber + " is already booked.");
+        }
+    }
+
+
+    public synchronized void bookSeatSafe(String customer) {
+        if (!isBooked) {
+            try { Thread.sleep(100); } catch (InterruptedException e) {}
+            isBooked = true;
+            System.out.println(customer + " successfully booked Seat #" + seatNumber);
+        } else {
+            System.out.println(customer + " failed: Seat #" + seatNumber + " is already booked.");
+        }
+    }
+}
+
+public class BusReservationDemo {
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("--- 1. Without Synchronization (Race Condition) ---");
+        BusReservation bus1 = new BusReservation();
+        Thread t1 = new Thread(() -> bus1.bookSeatUnsafe("Customer A"));
+        Thread t2 = new Thread(() -> bus1.bookSeatUnsafe("Customer B"));
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+
+        System.out.println("\n--- 2. With Synchronization (Thread-Safe) ---");
+        BusReservation bus2 = new BusReservation();
+        Thread t3 = new Thread(() -> bus2.bookSeatSafe("Customer A"));
+        Thread t4 = new Thread(() -> bus2.bookSeatSafe("Customer B"));
+        t3.start();
+        t4.start();
+        t3.join();
+        t4.join();
+    }
+}
