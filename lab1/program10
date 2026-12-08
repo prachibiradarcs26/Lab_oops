@@ -1,0 +1,84 @@
+package transaction;
+
+public class Account {
+    private String accountNumber;
+    private double balance;
+
+    public Account(String accountNumber, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.balance = initialBalance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: ₹" + amount);
+        } else {
+            System.out.println("Invalid deposit amount.");
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: ₹" + amount);
+        } else {
+            System.out.println("Insufficient balance or invalid amount.");
+        }
+    }
+}
+
+
+
+package reports;
+
+import transaction.Account;
+
+public class TransactionReport {
+    public void generateReport(Account acc) {
+        System.out.println("\n========= TRANSACTION REPORT =========");
+        System.out.println("Account Number  : " + acc.getAccountNumber());
+        System.out.println("Current Balance : ₹" + acc.getBalance());
+        System.out.println("======================================");
+    }
+}
+
+
+import java.util.Scanner;
+import transaction.Account;
+import reports.TransactionReport;
+
+public class MainApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter Account Number: ");
+        String accNo = scanner.nextLine();
+
+        System.out.print("Enter Initial Balance: ");
+        double initBalance = scanner.nextDouble();
+
+        Account account = new Account(accNo, initBalance);
+        TransactionReport report = new TransactionReport();
+
+        System.out.print("Enter Deposit Amount: ");
+        double depAmount = scanner.nextDouble();
+        account.deposit(depAmount);
+
+        System.out.print("Enter Withdrawal Amount: ");
+        double withAmount = scanner.nextDouble();
+        account.withdraw(withAmount);
+
+        report.generateReport(account);
+
+        scanner.close();
+    }
+}
